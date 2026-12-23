@@ -1,11 +1,21 @@
 # Developing Counter Cody on Repl.it
+
+## Demo database: local development only
+
+This project includes a pre-populated Django database fixture so developers can fork the project, load sample records, and try the app immediately without creating everything from scratch. The checked-in database files are for disposable local development and demos, not production data or a supported production backup.
+
+- Load the demo fixture only into a fresh, isolated development database.
+- Treat any included accounts and credentials as public. Never reuse them in another environment, and never commit real user data, sessions, or secrets to a demo fixture.
+- For a production or publicly accessible deployment, start with a clean database, run Django migrations, create new accounts and secrets, and keep all demo database files and fixtures out of the deployed application.
+
+## Quick start
+
 - Fork this template to get started
-- Delete `todo/migrations` and `db.sqlite3`
+- On a fresh demo fork only, delete `todo/migrations` and `db.sqlite3`. Do not do this to an existing database containing data you need.
 - Hit run at the top to start the server to run the command in `.replit` which is `python manage.py makemigrations && python manage.py migrate --run-syncdb && python manage.py runserver 0.0.0.0:3000`
-  -- You may need to 
 - Enter the Shell in the bottom right and reload data with this command: `python manage.py loaddata db.json`
   - The backup `db.json` was created with this command: `python manage.py dumpdata --exclude auth.permission --exclude contenttypes > db.json`
-  - **BE SURE TO DELETE THIS FILE WHEN YOU GO TO PRODUCTION**
+  - **Development only:** do not load this fixture in production. See the demo database guidance above.
 - The server will autoreload as needed. You don't need to restart the server manually.
 
 ## Add your first view
